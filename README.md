@@ -76,3 +76,4 @@ python pruebas/pruebas.py pruebas/evidencias
 | Valentin Jara | Jefe de Grupo |
 | Sebastián Ríos | Integrante |
 | Dante Loyola Rodríguez | Integrante |
+| Hernan Acevedo | Integrante |
