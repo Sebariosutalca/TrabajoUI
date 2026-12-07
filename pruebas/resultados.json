@@ -1,0 +1,375 @@
+{
+ "casos": [
+  {
+   "id": "CP-01",
+   "riu": "RIU 2",
+   "tipo": "Validación",
+   "clase": "Negativo",
+   "desc": "Login con usuario inexistente",
+   "esperado": "Mensaje: el usuario no existe en la base de datos",
+   "obtenido": "El usuario ingresado no existe en la base de datos del sistema.",
+   "ok": true
+  },
+  {
+   "id": "CP-02",
+   "riu": "RIU 2",
+   "tipo": "Validación",
+   "clase": "Límite",
+   "desc": "Tres contraseñas incorrectas seguidas",
+   "esperado": "Al 3° intento la cuenta se bloquea con mensaje modal",
+   "obtenido": "2° intento: 'Contraseña incorrecta. Le quedan 1 intento(s)…'; 3° intento: modal 'Cuenta bloqueada'",
+   "ok": true
+  },
+  {
+   "id": "CP-03",
+   "riu": "RIU 2",
+   "tipo": "Validación",
+   "clase": "Negativo",
+   "desc": "Cuenta bloqueada intenta ingresar con clave correcta",
+   "esperado": "No ingresa; modal de cuenta bloqueada",
+   "obtenido": "Modal: Cuenta bloqueada; URL: index.html",
+   "ok": true
+  },
+  {
+   "id": "CP-04",
+   "riu": "RIU 2",
+   "tipo": "Validación",
+   "clase": "Negativo",
+   "desc": "Login con campos vacíos",
+   "esperado": "Mensaje de campos obligatorios y campos destacados",
+   "obtenido": "Debe ingresar usuario y contraseña.",
+   "ok": true
+  },
+  {
+   "id": "CP-05",
+   "riu": "RIU 2, 9",
+   "tipo": "Verificación",
+   "clase": "Positivo",
+   "desc": "Login perfil user",
+   "esperado": "Dashboard 'Bienvenido Usuario…', menú Home/Pedidos/Pedidos Ingresados, botón logout",
+   "obtenido": "'Bienvenido Camila Rojas'; menú=['Home', 'Pedidos', 'Pedidos Ingresados']; logout visible=True",
+   "ok": true
+  },
+  {
+   "id": "CP-06",
+   "riu": "RIU 1",
+   "tipo": "Verificación",
+   "clase": "Positivo",
+   "desc": "HEAD y FOOT idénticos entre vistas",
+   "esperado": "Logo arriba a la izquierda, menú con Home primero, FOOT con enlaces, copyright y redes",
+   "obtenido": "HEAD distintos=1, FOOT distintos=1, logo=True, 1ª opción=Home",
+   "ok": true
+  },
+  {
+   "id": "CP-07",
+   "riu": "RIU 10",
+   "tipo": "Verificación",
+   "clase": "Negativo",
+   "desc": "User escribe en la URL una vista de admin",
+   "esperado": "Redirección al dashboard con modal 'Acceso denegado'",
+   "obtenido": "productos.html → Acceso denegado; procesamiento.html → dashboard.html",
+   "ok": true
+  },
+  {
+   "id": "CP-08",
+   "riu": "RIU 4",
+   "tipo": "Verificación",
+   "clase": "Positivo",
+   "desc": "Estructura de la tabla Detalle pedido",
+   "esperado": "≥5 filas, 4 columnas, 2 deshabilitadas (valor unitario y venta)",
+   "obtenido": "5 filas, 4 columnas, 2 columnas deshabilitadas por fila",
+   "ok": true
+  },
+  {
+   "id": "CP-09",
+   "riu": "RIU 4",
+   "tipo": "Validación",
+   "clase": "Negativo",
+   "desc": "Enviar formulario vacío",
+   "esperado": "Modal de error y campos no completados destacados en rojo",
+   "obtenido": "Modal 'Error en el formulario', 7 campos destacados",
+   "ok": true
+  },
+  {
+   "id": "CP-10",
+   "riu": "RIU 4",
+   "tipo": "Validación",
+   "clase": "Negativo",
+   "desc": "RUN con DV erróneo, teléfono sin +56, correo sin extensión",
+   "esperado": "Se rechazan los tres formatos con mensaje específico",
+   "obtenido": "Detecta: DV de RUN, formato teléfono y correo",
+   "ok": true
+  },
+  {
+   "id": "CP-11",
+   "riu": "RIU 4",
+   "tipo": "Validación",
+   "clase": "Límite",
+   "desc": "Formato del RUN (puntos, guion, K mayúscula)",
+   "esperado": "Rechaza sin puntos, acepta 12.345.678-5 y pasa k a K",
+   "obtenido": "sin puntos → 'Formato inválido. Ejemplo: 12.…'; correcto → ''; 'k' se convierte a 'K'",
+   "ok": true
+  },
+  {
+   "id": "CP-12",
+   "riu": "RIU 4",
+   "tipo": "Verificación",
+   "clase": "Límite",
+   "desc": "Buscador de productos con 2 y 3 letras",
+   "esperado": "Con 2 letras no busca; con 'tal' muestra Tallarines y Tallos (apio, perejil, brócoli)",
+   "obtenido": "2 letras: 'Escriba al menos 3 letras...'; 3 letras 'tal': ['Tallarines 400 g', 'Tallo de apio (unidad)', 'Tallo de perejil (atado)', 'Tallo de brócoli (unidad)']",
+   "ok": true
+  },
+  {
+   "id": "CP-13",
+   "riu": "RIU 4, 6",
+   "tipo": "Validación",
+   "clase": "Negativo",
+   "desc": "Producto con cantidad 0 (Tomate) en el buscador",
+   "esperado": "No aparece en el selector (deshabilitado automáticamente)",
+   "obtenido": "Sin coincidencias disponibles para \"tom\"",
+   "ok": true
+  },
+  {
+   "id": "CP-14",
+   "riu": "RIU 4",
+   "tipo": "Verificación",
+   "clase": "Positivo",
+   "desc": "Cálculo automático en CLP (3 × $990 + 2 × $1.090)",
+   "esperado": "Valor venta $2.970 y Total $5.150",
+   "obtenido": "Unitario $990, venta $2.970, total $5.150",
+   "ok": true
+  },
+  {
+   "id": "CP-15",
+   "riu": "RIU 4",
+   "tipo": "Validación",
+   "clase": "Límite",
+   "desc": "Cantidad mayor a 100",
+   "esperado": "El campo no permite superar 100",
+   "obtenido": "Ingresado 150 → queda 100",
+   "ok": true
+  },
+  {
+   "id": "CP-16",
+   "riu": "RIU 4",
+   "tipo": "Validación",
+   "clase": "Límite",
+   "desc": "Eliminar filas hasta el mínimo",
+   "esperado": "No elimina filas con producto y siempre deja una fila en blanco",
+   "obtenido": "5 → 3 filas; productos conservados ('Tallarines 400 g'); aviso: 'Debe quedar como mínimo una fila en blan…'",
+   "ok": true
+  },
+  {
+   "id": "CP-17",
+   "riu": "RIU 4",
+   "tipo": "Verificación",
+   "clase": "Límite",
+   "desc": "Más de 10 filas en Detalle pedido",
+   "esperado": "La tabla se ajusta y muestra scroll vertical",
+   "obtenido": "12 filas, scroll activo=True",
+   "ok": true
+  },
+  {
+   "id": "CP-18",
+   "riu": "RIU 4",
+   "tipo": "Validación",
+   "clase": "Positivo",
+   "desc": "Enviar pedido con datos válidos",
+   "esperado": "Pedido N° 1 registrado y se muestra en Pedidos Ingresados",
+   "obtenido": "Modal 'Pedido ingresado', redirige a pedidos-ingresados.html",
+   "ok": true
+  },
+  {
+   "id": "CP-19",
+   "riu": "RIU 5",
+   "tipo": "Verificación",
+   "clase": "Positivo",
+   "desc": "Listado de Pedidos Ingresados",
+   "esperado": "Tabla con checkbox, N° pedido, nombre, correo, teléfono y total",
+   "obtenido": "2 pedidos; columnas ['NÚMERO PEDIDO', 'NOMBRE COMPLETO', 'CORREO', 'TELÉFONO', 'TOTAL']",
+   "ok": true
+  },
+  {
+   "id": "CP-20",
+   "riu": "RIU 5",
+   "tipo": "Validación",
+   "clase": "Negativo",
+   "desc": "Editar sin seleccionar fila",
+   "esperado": "Modal exige seleccionar una fila",
+   "obtenido": "Debe seleccionar una fila de la tabla antes de editar.",
+   "ok": true
+  },
+  {
+   "id": "CP-21",
+   "riu": "RIU 5",
+   "tipo": "Validación",
+   "clase": "Negativo",
+   "desc": "Intentar seleccionar dos filas",
+   "esperado": "Solo queda una fila seleccionada",
+   "obtenido": "Filas marcadas tras marcar 2: 1",
+   "ok": true
+  },
+  {
+   "id": "CP-22",
+   "riu": "RIU 5",
+   "tipo": "Verificación",
+   "clase": "Positivo",
+   "desc": "Editar pedido seleccionado",
+   "esperado": "Carga datos en Vista Pedido y guarda la modificación",
+   "obtenido": "'Editar pedido N° 1' con 'Juan Soto' → guardado 'Juan Andrés Soto'",
+   "ok": true
+  },
+  {
+   "id": "CP-23",
+   "riu": "RIU 5",
+   "tipo": "Validación",
+   "clase": "Positivo",
+   "desc": "Eliminar pedido muestra advertencia",
+   "esperado": "Modal de confirmación; al cancelar no se elimina",
+   "obtenido": "Modal de confirmación; al cancelar quedan 2 pedidos",
+   "ok": true
+  },
+  {
+   "id": "CP-24",
+   "riu": "RIU 2, 5",
+   "tipo": "Verificación",
+   "clase": "Negativo",
+   "desc": "Logout y acceso sin sesión",
+   "esperado": "Vuelve al login; las vistas protegidas no cargan sin sesión",
+   "obtenido": "Logout → index.html; acceso posterior a pedidos.html → index.html",
+   "ok": true
+  },
+  {
+   "id": "CP-25",
+   "riu": "RIU 8, 10",
+   "tipo": "Verificación",
+   "clase": "Positivo",
+   "desc": "Login admin y acceso cruzado a vista user",
+   "esperado": "Menú Home/Productos/Procesamiento; Pedidos queda denegado",
+   "obtenido": "menú=['Home', 'Productos', 'Procesamiento de Pedido']; admin → pedidos.html: Acceso denegado",
+   "ok": true
+  },
+  {
+   "id": "CP-26",
+   "riu": "RIU 6",
+   "tipo": "Verificación",
+   "clase": "Positivo",
+   "desc": "Vista Productos",
+   "esperado": "Tabla PRODUCTO_NUMERO, NOMBRE, CANTIDAD, VALOR, ESTADO; Tomate (0) deshabilitado",
+   "obtenido": "columnas ['PRODUCTO_NÚMERO', 'NOMBRE', 'CANTIDAD', 'VALOR', 'ESTADO']; '14 Tomate 1 kg 0 $1.390 Deshabilitado'",
+   "ok": true
+  },
+  {
+   "id": "CP-27",
+   "riu": "RIU 6, 6.2",
+   "tipo": "Validación",
+   "clase": "Negativo",
+   "desc": "Editar producto usado en pedidos",
+   "esperado": "No se puede deshabilitar ni cambiar el valor",
+   "obtenido": "Tallarines (en uso): valor bloqueado=True, opción Deshabilitado bloqueada=True",
+   "ok": true
+  },
+  {
+   "id": "CP-28",
+   "riu": "RIU 6, 6.1",
+   "tipo": "Validación",
+   "clase": "Límite",
+   "desc": "Ingresar producto con cantidad 0",
+   "esperado": "Se guarda deshabilitado automáticamente",
+   "obtenido": "Estado forzado 'Deshabilitado' (selector bloqueado=True); guardado: 'El producto Fideos espirales 400 g se guardó correctamente c…'",
+   "ok": true
+  },
+  {
+   "id": "CP-29",
+   "riu": "RIU 6.1",
+   "tipo": "Validación",
+   "clase": "Negativo",
+   "desc": "Ingresar producto con nombre repetido y sin valor",
+   "esperado": "Modal de error con campos destacados",
+   "obtenido": "Rechaza nombre duplicado y valor vacío",
+   "ok": true
+  },
+  {
+   "id": "CP-30",
+   "riu": "RIU 6.1",
+   "tipo": "Verificación",
+   "clase": "Positivo",
+   "desc": "Botón Volver con modal",
+   "esperado": "Pide confirmación y regresa a Productos",
+   "obtenido": "Modal 'Volver a Productos' → productos.html",
+   "ok": true
+  },
+  {
+   "id": "CP-31",
+   "riu": "RIU 6.3",
+   "tipo": "Validación",
+   "clase": "Positivo",
+   "desc": "Eliminar producto (en uso y libre)",
+   "esperado": "En uso: se bloquea; libre: modal de confirmación y se elimina",
+   "obtenido": "En uso → 'No se puede eliminar'; libre → 'Confirmar eliminación', quedan 15 productos",
+   "ok": true
+  },
+  {
+   "id": "CP-32",
+   "riu": "RIU 7",
+   "tipo": "Validación",
+   "clase": "Negativo",
+   "desc": "Procesar sin seleccionar pedido",
+   "esperado": "Modal exige seleccionar una fila",
+   "obtenido": "Debe seleccionar una fila del listado antes de \"Procesar\".",
+   "ok": true
+  },
+  {
+   "id": "CP-33",
+   "riu": "RIU 7",
+   "tipo": "Verificación",
+   "clase": "Límite",
+   "desc": "Reglas de selectores del Paso 2",
+   "esperado": "Campos solo lectura; Enviar se habilita tras V.B.; Aceptar tras ambos",
+   "obtenido": "Solo lectura=True; inicio: Enviar bloq=True, Aceptar bloq=True; con V.B.: Enviar bloq=False, Aceptar bloq=True; con ambos: Aceptar bloq=False",
+   "ok": true
+  },
+  {
+   "id": "CP-34",
+   "riu": "RIU 7",
+   "tipo": "Validación",
+   "clase": "Positivo",
+   "desc": "Aceptar el procesamiento",
+   "esperado": "Guarda V.B. y destino; vuelve al Paso 1",
+   "obtenido": "'El pedido N° 1 quedó con V.B. Sí y fue enviado a Bodega…'; fila: 1 Juan Andrés Soto juan@soto.cl +56987654321 $5.150 Sí Bodega",
+   "ok": true
+  },
+  {
+   "id": "CP-35",
+   "riu": "RIU 7",
+   "tipo": "Verificación",
+   "clase": "Positivo",
+   "desc": "Botón Volver del Paso 2",
+   "esperado": "Regresa al listado (Paso 1)",
+   "obtenido": "Paso 1 visible=True",
+   "ok": true
+  },
+  {
+   "id": "CP-36",
+   "riu": "RIU 1",
+   "tipo": "Validación",
+   "clase": "Positivo",
+   "desc": "Diseño responsivo (390 px)",
+   "esperado": "Menú colapsable y sin desborde horizontal",
+   "obtenido": "Menú oculto=True, se abre con ☰=True, sin desborde horizontal=True",
+   "ok": true
+  },
+  {
+   "id": "CP-37",
+   "riu": "RIU 5, 7",
+   "tipo": "Validación",
+   "clase": "Negativo",
+   "desc": "User intenta editar un pedido ya procesado",
+   "esperado": "Se impide la edición",
+   "obtenido": "Modal 'Pedido ya procesado'",
+   "ok": true
+  }
+ ],
+ "consola": []
+}

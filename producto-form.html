@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ingresar Producto | Nexo Supermercados - Gestión de Pedidos</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/datos.js" defer></script>
+  <script src="js/utilidades.js" defer></script>
+  <script src="js/sesion.js" defer></script>
+  <script src="js/plantilla.js" defer></script>
+  <script src="js/producto-form.js" defer></script>
+</head>
+<body class="cargando" data-acceso="admin" data-vista="productos">
+  <main>
+    <h1 class="titulo-vista" id="titulo-form">Ingresar Producto</h1>
+    <p class="subtitulo-vista" id="subtitulo-form">Complete los datos del nuevo producto.</p>
+
+    <form id="form-producto" class="tarjeta" novalidate>
+      <div class="form-grid">
+        <div class="campo">
+          <label for="numero">Producto Número</label>
+          <input type="number" id="numero" min="1" step="1" required>
+          <span class="error-texto" data-error="numero"></span>
+        </div>
+        <div class="campo">
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" maxlength="100" required>
+          <span class="error-texto" data-error="nombre"></span>
+        </div>
+        <div class="campo">
+          <label for="cantidad">Cantidad</label>
+          <input type="number" id="cantidad" min="0" step="1" required>
+          <span class="ayuda" id="ayuda-cantidad">Si la cantidad es 0, el producto queda deshabilitado automáticamente.</span>
+          <span class="error-texto" data-error="cantidad"></span>
+        </div>
+        <div class="campo">
+          <label for="valor">Valor (CLP)</label>
+          <input type="number" id="valor" min="1" step="1" required>
+          <span class="ayuda" id="ayuda-valor"></span>
+          <span class="error-texto" data-error="valor"></span>
+        </div>
+        <div class="campo">
+          <label for="estado">Estado</label>
+          <select id="estado" required>
+            <option value="Habilitado">Habilitado</option>
+            <option value="Deshabilitado">Deshabilitado</option>
+          </select>
+          <span class="ayuda" id="ayuda-estado"></span>
+        </div>
+      </div>
+      <div class="acciones acciones--derecha">
+        <button type="button" class="btn btn--secundario" id="btn-volver">Volver</button>
+        <button type="button" class="btn btn--secundario" id="btn-borrar">Borrar</button>
+        <button type="submit" class="btn btn--primario" id="btn-guardar">Guardar</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

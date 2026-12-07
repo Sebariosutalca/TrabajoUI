@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Procesamiento de Pedido | Nexo Supermercados - Gestión de Pedidos</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/datos.js" defer></script>
+  <script src="js/utilidades.js" defer></script>
+  <script src="js/sesion.js" defer></script>
+  <script src="js/plantilla.js" defer></script>
+  <script src="js/procesamiento.js" defer></script>
+</head>
+<body class="cargando" data-acceso="admin" data-vista="procesamiento">
+  <main>
+    <h1 class="titulo-vista">Procesamiento de Pedido</h1>
+    <div class="pasos" aria-label="Pasos del procesamiento">
+      <span class="paso paso--activo" id="indicador-paso1">Paso 1 · Listado</span>
+      <span class="paso" id="indicador-paso2">Paso 2 · Visto Bueno</span>
+    </div>
+
+    <!-- PASO 1: Listado -->
+    <section class="tarjeta" id="paso1" aria-labelledby="titulo-paso1">
+      <h2 id="titulo-paso1">Pedidos ingresados</h2>
+      <p class="subtitulo-vista">Seleccione un pedido (solo uno) y presione "Procesar".</p>
+      <div class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr>
+              <th class="col-check" scope="col"><span class="sr-only">Seleccionar</span></th>
+              <th scope="col">Número pedido</th>
+              <th scope="col">Nombre completo</th>
+              <th scope="col">Correo</th>
+              <th scope="col">Teléfono</th>
+              <th scope="col" class="num">Total</th>
+              <th scope="col">V.B.</th>
+              <th scope="col">Enviado a</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-proceso"></tbody>
+        </table>
+      </div>
+      <div class="acciones">
+        <button type="button" class="btn btn--primario" id="btn-procesar">Procesar</button>
+      </div>
+    </section>
+
+    <!-- PASO 2: Visto Bueno -->
+    <section class="tarjeta" id="paso2" aria-labelledby="titulo-paso2" hidden>
+      <h2 id="titulo-paso2">Visto bueno del pedido</h2>
+      <div class="solo-lectura-grid">
+        <div class="campo campo--ancho"><label for="ro-nombre">Nombre completo</label><input type="text" id="ro-nombre" readonly></div>
+        <div class="campo"><label for="ro-run">RUN</label><input type="text" id="ro-run" readonly></div>
+        <div class="campo"><label for="ro-telefono">Teléfono</label><input type="text" id="ro-telefono" readonly></div>
+        <div class="campo"><label for="ro-correo">Correo electrónico</label><input type="text" id="ro-correo" readonly></div>
+        <div class="campo"><label for="ro-direccion">Dirección</label><input type="text" id="ro-direccion" readonly></div>
+      </div>
+
+      <h2 style="margin-top:1.25rem">Detalle pedido</h2>
+      <div class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr><th class="num">Cantidad</th><th>Producto</th><th class="num">Valor unitario</th><th class="num">Valor venta</th></tr>
+          </thead>
+          <tbody id="ro-detalle"></tbody>
+        </table>
+      </div>
+      <div class="total-fila">
+        <label for="ro-total"><strong>Total</strong></label>
+        <input type="text" id="ro-total" readonly>
+      </div>
+
+      <div class="form-grid" style="margin-top:1.25rem">
+        <div class="campo">
+          <label for="sel-vb">V.B.</label>
+          <select id="sel-vb">
+            <option value="">Seleccione</option>
+            <option value="Si">Sí</option>
+            <option value="No">No</option>
+            <option value="Pendiente">Pendiente</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="sel-enviar">Enviar</label>
+          <select id="sel-enviar" disabled>
+            <option value="">Seleccione</option>
+            <option value="Producción">Producción</option>
+            <option value="Bodega">Bodega</option>
+          </select>
+          <span class="ayuda">Se habilita al elegir una opción en V.B.</span>
+        </div>
+      </div>
+
+      <div class="acciones acciones--derecha">
+        <button type="button" class="btn btn--secundario" id="btn-volver">Volver</button>
+        <button type="button" class="btn btn--primario" id="btn-aceptar" disabled>Aceptar</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

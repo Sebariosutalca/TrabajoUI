@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ingreso | Nexo Supermercados - Gestión de Pedidos</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/datos.js" defer></script>
+  <script src="js/utilidades.js" defer></script>
+  <script src="js/sesion.js" defer></script>
+  <script src="js/plantilla.js" defer></script>
+  <script src="js/login.js" defer></script>
+</head>
+<body class="cargando" data-acceso="publico" data-vista="home">
+  <main>
+    <section class="tarjeta login" aria-labelledby="titulo-login">
+      <h1 id="titulo-login">Iniciar sesión</h1>
+      <p class="subtitulo-vista" style="text-align:center">Sistema de Gestión de Pedidos</p>
+
+      <div id="mensaje-login" class="mensaje mensaje--error" role="alert" hidden></div>
+
+      <form id="form-login" novalidate>
+        <div class="campo">
+          <label for="usuario">Usuario</label>
+          <input type="text" id="usuario" name="usuario" maxlength="50" autocomplete="username" pattern="[A-Za-z0-9._-]+" required>
+        </div>
+        <div class="campo" style="margin-top:.8rem">
+          <label for="clave">Contraseña</label>
+          <input type="password" id="clave" name="clave" maxlength="50" autocomplete="current-password" required>
+        </div>
+        <div class="acciones">
+          <button type="submit" class="btn btn--primario" id="btn-ingresar">Ingresar</button>
+        </div>
+      </form>
+
+      <p style="text-align:center;margin:1rem 0 0">
+        <button type="button" class="link-sutil" id="btn-restablecer">Restablecer datos de demostración</button>
+      </p>
+    </section>
+  </main>
+</body>
+</html>

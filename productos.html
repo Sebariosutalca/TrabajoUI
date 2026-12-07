@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Productos | Nexo Supermercados - Gestión de Pedidos</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/datos.js" defer></script>
+  <script src="js/utilidades.js" defer></script>
+  <script src="js/sesion.js" defer></script>
+  <script src="js/plantilla.js" defer></script>
+  <script src="js/productos.js" defer></script>
+</head>
+<body class="cargando" data-acceso="admin" data-vista="productos">
+  <main>
+    <h1 class="titulo-vista">Productos</h1>
+    <p class="subtitulo-vista">Seleccione un producto (solo uno) para editarlo o eliminarlo.</p>
+
+    <section class="tarjeta">
+      <div class="tabla-contenedor con-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th class="col-check" scope="col"><span class="sr-only">Seleccionar</span></th>
+              <th scope="col">Producto_Número</th>
+              <th scope="col">Nombre</th>
+              <th scope="col" class="num">Cantidad</th>
+              <th scope="col" class="num">Valor</th>
+              <th scope="col">Estado</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-productos"></tbody>
+        </table>
+      </div>
+      <div class="acciones">
+        <button type="button" class="btn btn--primario" id="btn-ingresar">Ingresar</button>
+        <button type="button" class="btn btn--secundario" id="btn-editar">Editar</button>
+        <button type="button" class="btn btn--peligro" id="btn-eliminar">Eliminar</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

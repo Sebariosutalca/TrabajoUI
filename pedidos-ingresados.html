@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedidos Ingresados | Nexo Supermercados - Gestión de Pedidos</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/datos.js" defer></script>
+  <script src="js/utilidades.js" defer></script>
+  <script src="js/sesion.js" defer></script>
+  <script src="js/plantilla.js" defer></script>
+  <script src="js/pedidos-ingresados.js" defer></script>
+</head>
+<body class="cargando" data-acceso="user" data-vista="ingresados">
+  <main>
+    <h1 class="titulo-vista">Pedidos Ingresados</h1>
+    <p class="subtitulo-vista">Seleccione un pedido (solo uno) para editarlo o eliminarlo.</p>
+
+    <section class="tarjeta">
+      <div class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr>
+              <th class="col-check" scope="col"><span class="sr-only">Seleccionar</span></th>
+              <th scope="col">Número pedido</th>
+              <th scope="col">Nombre completo</th>
+              <th scope="col">Correo</th>
+              <th scope="col">Teléfono</th>
+              <th scope="col" class="num">Total</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-pedidos"></tbody>
+        </table>
+      </div>
+      <div class="acciones">
+        <button type="button" class="btn btn--primario" id="btn-editar">Editar</button>
+        <button type="button" class="btn btn--peligro" id="btn-eliminar">Eliminar</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

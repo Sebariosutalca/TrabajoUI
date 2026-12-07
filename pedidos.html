@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedidos | Nexo Supermercados - Gestión de Pedidos</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/datos.js" defer></script>
+  <script src="js/utilidades.js" defer></script>
+  <script src="js/sesion.js" defer></script>
+  <script src="js/plantilla.js" defer></script>
+  <script src="js/buscador.js" defer></script>
+  <script src="js/pedidos.js" defer></script>
+</head>
+<body class="cargando" data-acceso="user" data-vista="pedidos">
+  <main>
+    <h1 class="titulo-vista" id="titulo-pedido">Nuevo pedido</h1>
+    <p class="subtitulo-vista">Todos los campos son obligatorios.</p>
+
+    <form id="form-pedido" novalidate>
+      <section class="tarjeta" aria-labelledby="titulo-cliente">
+        <h2 id="titulo-cliente">Datos del cliente</h2>
+        <div class="form-grid">
+          <div class="campo campo--ancho">
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" name="nombre" maxlength="255" placeholder="Ej: Juan Andrés Soto Muñoz" required>
+            <span class="error-texto" data-error="nombre"></span>
+          </div>
+          <div class="campo">
+            <label for="run">RUN</label>
+            <input type="text" id="run" name="run" maxlength="255" placeholder="12.345.678-K" required>
+            <span class="ayuda">Con puntos, guion y dígito verificador (K mayúscula).</span>
+            <span class="error-texto" data-error="run"></span>
+          </div>
+          <div class="campo">
+            <label for="telefono">Teléfono</label>
+            <input type="tel" id="telefono" name="telefono" maxlength="13" placeholder="+56987654321" required>
+            <span class="ayuda">Código país + número (máx. 12 dígitos).</span>
+            <span class="error-texto" data-error="telefono"></span>
+          </div>
+          <div class="campo">
+            <label for="correo">Correo electrónico</label>
+            <input type="email" id="correo" name="correo" maxlength="255" placeholder="nombre@apellido.cl" required>
+            <span class="error-texto" data-error="correo"></span>
+          </div>
+          <div class="campo">
+            <label for="direccion">Dirección</label>
+            <input type="text" id="direccion" name="direccion" maxlength="255" placeholder="Calle, número, comuna" required>
+            <span class="error-texto" data-error="direccion"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="tarjeta" aria-labelledby="titulo-detalle">
+        <h2 id="titulo-detalle">Detalle pedido</h2>
+        <div class="detalle-barra">
+          <button type="button" class="btn btn--secundario btn--chico" id="btn-agregar-fila">+ Agregar fila</button>
+          <button type="button" class="btn btn--secundario btn--chico" id="btn-eliminar-fila">− Eliminar fila</button>
+        </div>
+        <div class="tabla-contenedor" id="contenedor-detalle">
+          <table class="detalle-tabla">
+            <thead>
+              <tr>
+                <th class="col-cant">Cantidad</th>
+                <th>Producto</th>
+                <th class="col-valor num">Valor unitario</th>
+                <th class="col-valor num">Valor venta</th>
+              </tr>
+            </thead>
+            <tbody id="detalle-cuerpo"></tbody>
+          </table>
+        </div>
+        <p class="ayuda" style="font-size:.8rem;color:var(--gris-700);margin:.5rem 0 0">
+          Escriba al menos 3 letras en Producto para buscar. Cantidad máxima por producto: 100.
+        </p>
+        <div class="total-fila">
+          <label for="total"><strong>Total</strong></label>
+          <input type="text" id="total" name="total" value="$0" disabled>
+        </div>
+      </section>
+
+      <div class="acciones acciones--derecha">
+        <button type="button" class="btn btn--secundario" id="btn-borrar">Borrar</button>
+        <button type="submit" class="btn btn--primario" id="btn-enviar">Enviar</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

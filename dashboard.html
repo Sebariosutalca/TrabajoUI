@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | Nexo Supermercados - Gestión de Pedidos</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/datos.js" defer></script>
+  <script src="js/utilidades.js" defer></script>
+  <script src="js/sesion.js" defer></script>
+  <script src="js/plantilla.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
+</head>
+<body class="cargando" data-acceso="sesion" data-vista="home">
+  <main>
+    <h1 class="bienvenida" id="bienvenida">Bienvenido</h1>
+    <p class="subtitulo-vista" id="perfil-texto"></p>
+
+    <section aria-labelledby="titulo-atajos">
+      <h2 id="titulo-atajos" class="titulo-vista" style="font-size:1.1rem">Accesos rápidos</h2>
+      <div class="atajos" id="atajos"></div>
+    </section>
+
+    <section class="tarjeta" style="margin-top:1.25rem" aria-labelledby="titulo-resumen">
+      <h2 id="titulo-resumen">Resumen</h2>
+      <div class="atajos" id="resumen"></div>
+    </section>
+  </main>
+</body>
+</html>
